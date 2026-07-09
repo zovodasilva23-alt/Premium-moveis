@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Móveis — Compre e Venda Móveis em Angola</title>
+    <meta name="description" content="Premium Móveis é a plataforma angolana de compra e venda de móveis novos e usados. Conectamos vendedores e compradores de forma simples, segura e rápida.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#e8edf5', 100: '#c5d1e6', 200: '#9eb3d4', 300: '#7795c2', 400: '#5a7db5', 500: '#3d65a8', 600: '#2d4f8a', 700: '#1a3a6b', 800: '#0f2a52', 900: '#0a1d3a' },
+                        gold: { 50: '#fdf8ed', 100: '#f9edcc', 200: '#f0d99a', 300: '#e4c568', 400: '#d8b140', 500: '#c9a22e', 600: '#a88424', 700: '#87681c', 800: '#6b5116', 900: '#4f3c10' },
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --gold: #c9a22e;
+            --gold-light: #f0d99a;
+            --dark-blue: #0a1d3a;
+            --dark-blue-2: #0f2a52;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: #fafbfc; color: #1a1a2e; overflow-x: hidden; }
+        h1, h2, h3, h4, .font-display { font-family: 'Playfair Display', serif; }
+        .gold-text { color: var(--gold); }
+        .gold-bg { background: var(--gold); }
+        .gold-border { border-color: var(--gold); }
+        .dark-blue-bg { background: var(--dark-blue); }
+        .dark-blue-2-bg { background: var(--dark-blue-2); }
+        .text-shadow { text-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .card-hover { transition: var(--transition); }
+        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(10,29,58,0.12); }
+        .glass { background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .gold-gradient { background: linear-gradient(135deg, #c9a22e 0%, #e4c568 50%, #c9a22e 100%); }
+        .dark-gradient { background: linear-gradient(135deg, #0a1d3a 0%, #1a3a6b 100%); }
+        .btn-gold { background: linear-gradient(135deg, #c9a22e, #d8b140); color: #0a1d3a; font-weight: 600; transition: var(--transition); }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,162,46,0.35); }
+        .btn-outline-gold { border: 2px solid var(--gold); color: var(--gold); background: transparent; transition: var(--transition); }
+        .btn-outline-gold:hover { background: var(--gold); color: #0a1d3a; transform: translateY(-2px); }
+        .animate-fade-up { opacity: 0; transform: translateY(30px); animation: fadeUp 0.7s ease forwards; }
+        .animate-fade-in { opacity: 0; animation: fadeIn 0.8s ease forwards; }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { to { opacity: 1; } }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .stagger-item { opacity: 0; transform: translateY(20px); }
+        .stagger-item.visible { animation: fadeUp 0.5s ease forwards; }
+        .hero-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+        .hero-particles span { position: absolute; display: block; width: 6px; height: 6px; background: rgba(201,162,46,0.2); border-radius: 50%; animation: floatParticle 8s infinite; }
+        @keyframes floatParticle { 0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; } 50% { transform: translateY(-80px) scale(1.5); opacity: 0.8; } }
+        .nav-link { position: relative; font-weight: 500; transition: var(--transition); }
+        .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--gold); transition: var(--transition); }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link:hover { color: var(--gold); }
+        .mobile-menu { transition: var(--transition); }
+        .badge-gold { background: linear-gradient(135deg, #c9a22e, #e4c568); color: #0a1d3a; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; }
+        .input-fancy { border: 2px solid #e2e8f0; transition: var(--transition); border-radius: 0.75rem; padding: 0.75rem 1rem; width: 100%; outline: none; }
+        .input-fancy:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201,162,46,0.15); }
+        .scrollbar-thin::-webkit-scrollbar { width: 4px; }
+        .scrollbar-thin::-webkit-scrollbar-track { background: #f1f1f1; }
+        .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+        .category-card { position: relative; overflow: hidden; border-radius: 1rem; transition: var(--transition); cursor: pointer; }
+        .category-card img { transition: var(--transition); }
+        .category-card:hover img { transform: scale(1.08); }
+        .category-card .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,29,58,0.85) 0%, transparent 60%); }
+        .product-card .img-wrap { overflow: hidden; border-radius: 0.75rem; }
+        .product-card .img-wrap img { transition: var(--transition); }
+        .product-card:hover .img-wrap img { transform: scale(1.06); }
+        .testimonial-card { background: white; border-radius: 1rem; padding: 2rem; box-shadow: 0 8px 30px rgba(10,29,58,0.06); transition: var(--transition); }
+        .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(10,29,58,0.1); }
+        .plan-card { background: white; border-radius: 1.25rem; padding: 2.5rem 2rem; box-shadow: 0 8px 30px rgba(10,29,58,0.06); transition: var(--transition); position: relative; overflow: hidden; }
+        .plan-card.featured { border: 2px solid var(--gold); transform: scale(1.02); }
+        .plan-card.featured .plan-badge { position: absolute; top: 1rem; right: 1rem; background: var(--gold); color: #0a1d3a; font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 999px; }
+        .plan-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(10,29,58,0.12); }
+        .plan-card.featured:hover { transform: scale(1.02) translateY(-8px); }
+        .section-title { position: relative; display: inline-block; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--gold); margin: 0.75rem auto 0; border-radius: 4px; }
+        .footer-link { transition: var(--transition); cursor: pointer; }
+        .footer-link:hover { color: var(--gold); padding-left: 4px; }
+        .toast { position: fixed; bottom: 2rem; right: 2rem; background: #0a1d3a; color: white; padding: 1rem 2rem; border-radius: 0.75rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); transform: translateY(120px); opacity: 0; transition: var(--transition); z-index: 9999; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast .toast-icon { color: var(--gold); margin-right: 0.75rem; }
+        @media (max-width: 768px) { .plan-card.featured { transform: none; } .plan-card.featured:hover { transform: translateY(-8px); } }
+        .stat-number { font-size: 2.5rem; font-weight: 800; font-family: 'Playfair Display', serif; color: var(--gold); }
+        .hero-title { font-size: clamp(2.2rem, 6vw, 4.5rem); }
+        .floating-shape { position: absolute; border-radius: 50%; background: rgba(201,162,46,0.06); pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast flex items-center">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <span id="toast-msg">Bem-vindo à Premium Móveis!</span>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 glass border-b border-gray-100/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#" id="logo-link" class="flex items-center gap-2 group" aria-label="Ir para o início">
+                    <div class="w-10 h-10 gold-gradient rounded-lg flex items-center justify-center text-dark-blue font-bold text-lg font-display shadow-md">PM</div>
+                    <span class="font-display text-xl font-bold text-primary-800 hidden sm:block">Premium <span class="gold-text">Móveis</span></span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8" aria-label="Navegação principal">
+                    <div id="desktop-nav-list" class="flex items-center gap-6"></div>
+                    <div class="flex items-center gap-3">
+                        <button class="btn-outline-gold text-sm px-4 py-2 rounded-lg font-medium">Entrar</button>
+                        <button class="btn-gold text-sm px-5 py-2 rounded-lg font-medium shadow-md">Criar Conta</button>
+                    </div>
+                </nav>
+
+                <!-- Mobile Hamburger -->
+                <button id="menu-toggle" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition" aria-label="Abrir menu" aria-expanded="false">
+                    <i id="menu-icon" class="fas fa-bars text-2xl text-primary-800"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden max-h-0 overflow-hidden mobile-menu bg-white border-t border-gray-100 shadow-lg">
+            <div class="px-4 py-4 space-y-1">
+                <div id="mobile-nav-list"></div>
+                <hr class="my-3 border-gray-100">
+                <button class="btn-outline-gold text-sm px-4 py-2 rounded-lg font-medium w-full text-center mb-2">Entrar</button>
+                <button class="btn-gold text-sm px-5 py-2 rounded-lg font-medium w-full text-center shadow-md">Criar Conta</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main>
+        <!-- ===== HERO ===== -->
+        <section id="hero" class="relative min-h-screen flex items-center dark-blue-bg overflow-hidden pt-20">
+            <div class="hero-particles">
+                <span style="top:15%;left:8%;animation-delay:0s;animation-duration:7s;"></span>
+                <span style="top:25%;left:75%;animation-delay:1.2s;animation-duration:9s;width:8px;height:8px;"></span>
+                <span style="top:70%;left:20%;animation-delay:2.5s;animation-duration:8s;width:5px;height:5px;"></span>
+                <span style="top:50%;left:88%;animation-delay:0.8s;animation-duration:10s;width:7px;height:7px;"></span>
+                <span style="top:85%;left:55%;animation-delay:3.2s;animation-duration:6s;width:4px;height:4px;"></span>
+                <span style="top:10%;left:45%;animation-delay:1.8s;animation-duration:11s;width:9px;height:9px;"></span>
+            </div>
+            <div class="floating-shape" style="width:600px;height:600px;top:-200px;right:-200px;background:rgba(201,162,46,0.04);"></div>
+            <div class="floating-shape" style="width:400px;height:400px;bottom:-100px;left:-100px;background:rgba(255,255,255,0.02);"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <!-- Text -->
+                    <div class="text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-gold-300 text-sm font-medium mb-6 animate-fade-up">
+                            <i class="fas fa-map-marker-alt"></i> Angola — Compre e Venda com Confiança
+                        </div>
+                        <h1 class="hero-title font-display font-bold text-white leading-tight mb-6 animate-fade-up delay-1 text-shadow">
+                            O <span class="gold-text">Mercado</span> de Móveis<br>de Angola
+                        </h1>
+                        <p class="text-gray-300 text-lg md:text-xl max-w-xl mb-8 animate-fade-up delay-2 leading-relaxed">
+                            Conectamos vendedores e compradores de móveis novos e usados de forma simples, segura e rápida. A sua loja online começa aqui.
+                        </p>
+                        <div class="flex flex-wrap gap-4 justify-center lg:justify-start animate-fade-up delay-3">
+                            <a href="#cta" class="btn-gold px-8 py-3.5 rounded-xl text-base shadow-xl shadow-gold-500/20 hover:shadow-2xl hover:shadow-gold-500/30 flex items-center gap-2">
+                                <i class="fas fa-store"></i> Quero Vender
+                            </a>
+                            <a href="#featured" class="btn-outline-gold px-8 py-3.5 rounded-xl text-base border-2 flex items-center gap-2 bg-white/5 hover:bg-white/10">
+                                <i class="fas fa-search"></i> Quero Comprar
+                            </a>
+                        </div>
+                        <!-- Stats -->
+                        <div class="flex flex-wrap gap-8 mt-12 justify-center lg:justify-start animate-fade-up delay-4">
+                            <div class="text-center lg:text-left">
+                                <div class="stat-number">2.4K+</div>
+                                <p class="text-gray-400 text-sm">Produtos</p>
+                            </div>
+                            <div class="text-center lg:text-left">
+                                <div class="stat-number">850+</div>
+                                <p class="text-gray-400 text-sm">Vendedores</p>
+                            </div>
+                            <div class="text-center lg:text-left">
+                                <div class="stat-number">12K+</div>
+                                <p class="text-gray-400 text-sm">Compradores</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Hero Image -->
+                    <div class="hidden lg:block relative animate-fade-in delay-3">
+                        <div class="relative">
+                            <img src="https://picsum.photos/600/500?random=101" alt="Sala de estar moderna com móveis elegantes" class="rounded-2xl shadow-2xl shadow-black/30 object-cover w-full h-[500px]">
+                            <div class="absolute -bottom-6 -left-6 bg-white rounded-xl p-4 shadow-xl flex items-center gap-3">
+                                <div class="w-12 h-12 gold-gradient rounded-lg flex items-center justify-center text-dark-blue text-xl"><i class="fas fa-shield-alt"></i></div>
+                                <div><p class="font-bold text-primary-800 text-sm">Pagamento Seguro</p><p class="text-gray-500 text-xs">100% protegido</p></div>
+                            </div>
+                            <div class="absolute -top-4 -right-4 bg-white rounded-xl p-3 shadow-xl flex items-center gap-2">
+                                <i class="fas fa-star text-gold-500"></i>
+                                <span class="font-bold text-primary-800">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CATEGORIES ===== -->
+        <section id="categories" class="py-20 md:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14 animate-fade-up">
+                    <span class="text-gold-600 font-semibold text-sm uppercase tracking-widest">Categorias</span>
+                    <h2 class="section-title text-3xl md:text-4xl font-display font-bold text-primary-800 mt-2">Explore os Nossos Móveis</h2>
+                    <p class="text-gray-500 mt-4 max-w-xl mx-auto">Encontre o móvel perfeito para cada ambiente, desde a sala ao jardim.</p>
+                </div>
+                <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"></div>
+                <div class="text-center mt-10 animate-fade-up">
+                    <a href="#all-categories" class="btn-outline-gold px-6 py-2.5 rounded-lg text-sm inline-flex items-center gap-2">
+                        Ver Todas as Categorias <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== HOW IT WORKS ===== -->
+        <section id="how-it-works" class="py-20 md:py-28 dark-blue-bg relative overflow-hidden">
+            <div class="floating-shape" style="width:500px;height:500px;top:-200px;left:-200px;background:rgba(201,162,46,0.03);"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-14 animate-fade-up">
+                    <span class="text-gold-400 font-semibold text-sm uppercase tracking-widest">Como Funciona</span>
+                    <h2 class="section-title text-3xl md:text-4xl font-display font-bold text-white mt-2">Vender ou Comprar em 3 Passos</h2>
+                    <p class="text-gray-400 mt-4 max-w-xl mx-auto">Simples, rápido e seguro. Junte-se à maior comunidade de móveis de Angola.</p>
+                </div>
+                <div id="steps-container" class="grid md:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+
+        <!-- ===== FEATURED PRODUCTS ===== -->
+        <section id="featured" class="py-20 md:py-28 bg-gray-50/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-end justify-between mb-12 animate-fade-up">
+                    <div>
+                        <span class="text-gold-600 font-semibold text-sm uppercase tracking-widest">Produtos em Destaque</span>
+                        <h2 class="section-title text-3xl md:text-4xl font-display font-bold text-primary-800 mt-2 text-left">Destaques da Semana</h2>
+                    </div>
+                    <a href="#all-products" class="text-primary-700 font-medium text-sm hover:text-gold-600 transition flex items-center gap-1">
+                        Ver Todos <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+                <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ===== TESTIMONIALS ===== -->
+        <section id="testimonials" class="py-20 md:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14 animate-fade-up">
+                    <span class="text-gold-600 font-semibold text-sm uppercase tracking-widest">Depoimentos</span>
+                    <h2 class="section-title text-3xl md:text-4xl font-display font-bold text-primary-800 mt-2">O Que Dizem os Nossos Clientes</h2>
+                </div>
+                <div id="testimonial-grid" class="grid md:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ===== PLANS ===== -->
+        <section id="plans" class="py-20 md:py-28 bg-gray-50/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14 animate-fade-up">
+                    <span class="text-gold-600 font-semibold text-sm uppercase tracking-widest">Planos</span>
+                    <h2 class="section-title text-3xl md:text-4xl font-display font-bold text-primary-800 mt-2">Escolha o Seu Plano de Vendedor</h2>
+                    <p class="text-gray-500 mt-4 max-w-xl mx-auto">Comece grátis e upgrade quando precisar de mais funcionalidades.</p>
+                </div>
+                <div id="plans-container" class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto"></div>
+            </div>
+        </section>
+
+        <!-- ===== CTA ===== -->
+        <section id="cta" class="py-20 md:py-28 dark-gradient relative overflow-hidden">
+            <div class="floating-shape" style="width:700px;height:700px;top:-300px;right:-200px;background:rgba(201,162,46,0.04);"></div>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <div class="animate-fade-up">
+                    <span class="text-gold-400 font-semibold text-sm uppercase tracking-widest">Comece Agora</span>
+                    <h2 class="text-3xl md:text-5xl font-display font-bold text-white mt-3 mb-4">Pronto para Transformar o Seu Negócio?</h2>
+                    <p class="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">Junte-se a centenas de vendedores e milhares de compradores em Angola. Crie a sua conta gratuita hoje.</p>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button class="btn-gold px-8 py-3.5 rounded-xl text-base shadow-xl shadow-gold-500/20 text-lg">
+                            <i class="fas fa-user-plus mr-2"></i> Criar Conta Grátis
+                        </button>
+                        <button class="btn-outline-gold px-8 py-3.5 rounded-xl text-base border-2 bg-white/5 hover:bg-white/10 text-white">
+                            <i class="fab fa-whatsapp mr-2"></i> Falar no WhatsApp
+                        </button>
+                    </div>
+                    <p class="text-gray-500 text-sm mt-6">Sem compromissos. Plano gratuito disponível.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-primary-900 text-gray-300">
+        <!-- Newsletter -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-white/10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-white font-display text-xl font-bold">Receba Novidades</h3>
+                    <p class="text-gray-400 text-sm">Ofertas exclusivas e novos produtos no seu e-mail.</p>
+                </div>
+                <div class="flex w-full md:w-auto">
+                    <input type="email" placeholder="O seu e-mail" class="input-fancy rounded-r-none bg-white/10 border-white/20 text-white placeholder-gray-400 focus:border-gold-500 w-64">
+                    <button class="gold-gradient text-dark-blue font-semibold px-5 rounded-r-lg hover:brightness-110 transition flex items-center gap-1">
+                        Subscrever <i class="fas fa-paper-plane text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div id="footer-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+            <hr class="border-white/10 my-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+                <p>© <span id="year"></span> Premium Móveis. Todos os direitos reservados.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-gold-400 transition">Termos de Uso</a>
+                    <a href="#" class="hover:text-gold-400 transition">Privacidade</a>
+                    <a href="#" class="hover:text-gold-400 transition">Ajuda</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        // ===== DATA LAYER =====
+
+        const navItems = [
+            { label: 'Início', href: '#hero' },
+            { label: 'Categorias', href: '#categories' },
+            { label: 'Produtos', href: '#featured' },
+            { label: 'Planos', href: '#plans' },
+            { label: 'Contacto', href: '#cta' },
+        ];
+
+        const categories = [
+            { name: 'Sofás', icon: 'fa-couch', img: 'https://picsum.photos/300/300?random=1', count: '340' },
+            { name: 'Mesas', icon: 'fa-table', img: 'https://picsum.photos/300/300?random=2', count: '210' },
+            { name: 'Cadeiras', icon: 'fa-chair', img: 'https://picsum.photos/300/300?random=3', count: '520' },
+            { name: 'Camas', icon: 'fa-bed', img: 'https://picsum.photos/300/300?random=4', count: '180' },
+            { name: 'Armários', icon: 'fa-archive', img: 'https://picsum.photos/300/300?random=5', count: '140' },
+            { name: 'Estantes', icon: 'fa-book', img: 'https://picsum.photos/300/300?random=6', count: '95' },
+            { name: 'Cozinha', icon: 'fa-kitchen-set', img: 'https://picsum.photos/300/300?random=7', count: '260' },
+            { name: 'Escritório', icon: 'fa-briefcase', img: 'https://picsum.photos/300/300?random=8', count: '170' },
+            { name: 'Jardim', icon: 'fa-tree', img: 'https://picsum.photos/300/300?random=9', count: '80' },
+            { name: 'Berços', icon: 'fa-baby', img: 'https://picsum.photos/300/300?random=10', count: '45' },
+            { name: 'Cómodas', icon: 'fa-draw-square', img: 'https://picsum.photos/300/300?random=11', count: '110' },
+            { name: 'Personalizados', icon: 'fa-paint-brush', img: 'https://picsum.photos/300/300?random=12', count: '200' },
+        ];
+
+        const steps = [
+            { icon: 'fa-user-plus', title: 'Crie a Sua Conta', desc: 'Registe-se como comprador ou vendedor em menos de 2 minutos. Simples e gratuito.', color: 'gold' },
+            { icon: 'fa-store', title: 'Publique ou Explore', desc: 'Vendedores publicam anúncios com fotos e vídeos. Compradores exploram com pesquisa inteligente.', color: 'gold' },
+            { icon: 'fa-handshake', title: 'Negocie & Finalize', desc: 'Converse pelo chat, feche o negócio e receba com pagamento seguro integrado.', color: 'gold' },
+        ];
+
+        const products = [
+            { name: 'Sofá Luxo 3 Lugares', category: 'Sofás', price: '245.000 Kz', oldPrice: '310.000 Kz', img: 'https://picsum.photos/400/300?random=21', badge: '−21%', rating: 4.8, reviews: 32 },
+            { name: 'Mesa de Jantar Premium', category: 'Mesas', price: '180.000 Kz', oldPrice: '', img: 'https://picsum.photos/400/300?random=22', badge: 'Novo', rating: 4.6, reviews: 18 },
+            { name: 'Cadeira Executiva Ergonómica', category: 'Cadeiras', price: '89.500 Kz', oldPrice: '120.000 Kz', img: 'https://picsum.photos/400/300?random=23', badge: '−25%', rating: 4.9, reviews: 47 },
+            { name: 'Cama Queen Size com Mesa de Cabeceira', category: 'Camas', price: '320.000 Kz', oldPrice: '400.000 Kz', img: 'https://picsum.photos/400/300?random=24', badge: '−20%', rating: 4.7, reviews: 24 },
+        ];
+
+        const testimonials = [
+            { name: 'Ana Silva', role: 'Compradora — Luanda', text: 'Encontrei o sofá perfeito para a minha sala. O processo foi rápido e o vendedor foi muito profissional. Recomendo!', avatar: 'https://picsum.photos/100/100?random=31', rating: 5 },
+            { name: 'João Costa', role: 'Vendedor — Benguela', text: 'A plataforma mudou o meu negócio. Publiquei meus móveis artesanais e as vendas dispararam. A comissão é justa.', avatar: 'https://picsum.photos/100/100?random=32', rating: 5 },
+            { name: 'Marta Fernandes', role: 'Lojista — Huambo', text: 'Uso o plano Premium e o destaque dos produtos fez toda a diferença. O painel de vendas é muito completo.', avatar: 'https://picsum.photos/100/100?random=33', rating: 5 },
+        ];
+
+        const plans = [
+            { name: 'Grátis', price: '0 Kz', period: '/mês', features: ['10 anúncios', 'Fotos básicas', 'Pesquisa padrão', 'Suporte por e-mail'], cta: 'Começar Grátis', featured: false },
+            { name: 'Premium', price: '9.900 Kz', period: '/mês', features: ['Anúncios ilimitados', 'Destaque dos produtos', 'Estatísticas avançadas', 'Loja personalizada', 'Suporte prioritário 24/7', 'Vídeos nos anúncios'], cta: 'Escolher Premium', featured: true },
+            { name: 'Empresarial', price: '24.900 Kz', period: '/mês', features: ['Tudo do Premium', 'API de integração', 'Gestor de equipa', 'Relatórios financeiros', 'Suporte dedicado', 'Personalização total'], cta: 'Falar connosco', featured: false },
+        ];
+
+        const footerColumns = [
+            { title: 'Premium Móveis', links: ['Sobre Nós', 'Carreiras', 'Imprensa', 'Parceiros', 'Blog'] },
+            { title: 'Para Vendedores', links: ['Criar Loja', 'Planos', 'Dicas de Venda', 'Central de Ajuda', 'Fórum'] },
+            { title: 'Para Compradores', links: ['Como Comprar', 'Pagamento Seguro', 'Devoluções', 'Avaliações', 'FAQ'] },
+            { title: 'Contactos', links: ['Luanda, Angola', 'geral@premiummoveis.ao', '+244 923 456 789', 'WhatsApp: +244 923 456 789', 'Seg−Sáb: 8h−18h'] },
+        ];
+
+        // ===== RENDER FUNCTIONS =====
+
+        function renderNav(items) {
+            return items.map(i =>
+                `<a href="${i.href}" class="nav-link text-gray-700 hover:text-gold-600 text-sm px-1 py-1">${i.label}</a>`
+            ).join('');
+        }
+
+        function renderMobileNav(items) {
+            return items.map(i =>
+                `<a href="${i.href}" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 hover:text-gold-600 font-medium text-sm transition">${i.label}</a>`
+            ).join('');
+        }
+
+        function renderCategories(items) {
+            return items.map(i =>
+                `<div class="category-card card-hover bg-white rounded-xl shadow-sm border border-gray-100 group">
+                    <div class="relative overflow-hidden rounded-t-xl aspect-square">
+                        <img src="${i.img}" alt="${i.name}" loading="lazy" class="w-full h-full object-cover">
+                        <div class="overlay"></div>
+                        <div class="absolute bottom-3 left-3 right-3 z-10">
+                            <h3 class="text-white font-bold text-sm md:text-base">${i.name}</h3>
+                            <p class="text-gold-300 text-xs">${i.count} produtos</p>
+                        </div>
+                    </div>
+                </div>`
+            ).join('');
+        }
+
+        function renderSteps(items) {
+            return items.map((i, idx) =>
+                `<div class="text-center stagger-item p-8 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-16 h-16 gold-gradient rounded-xl flex items-center justify-center text-dark-blue text-2xl mx-auto mb-5 shadow-lg shadow-gold-500/20">
+                        <i class="fas ${i.icon}"></i>
+                    </div>
+                    <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gold-500/20 text-gold-400 text-sm font-bold mb-3">${idx + 1}</div>
+                    <h3 class="text-white font-display text-xl font-bold mb-2">${i.title}</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">${i.desc}</p>
+                </div>`
+            ).join('');
+        }
+
+        function renderProducts(items) {
+            return items.map(i =>
+                `<div class="product-card bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden card-hover group">
+                    <div class="img-wrap relative aspect-[4/3]">
+                        <img src="${i.img}" alt="${i.name}" loading="lazy" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 gold-gradient text-dark-blue text-xs font-bold px-2.5 py-1 rounded-full shadow-md">${i.badge}</span>
+                        <button class="fav-btn absolute top-3 right-3 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 transition shadow-md" aria-label="Adicionar aos favoritos">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs text-gray-400 uppercase tracking-wider">${i.category}</span>
+                        <h3 class="font-bold text-primary-800 text-base mt-1 leading-tight">${i.name}</h3>
+                        <div class="flex items-center gap-1 text-sm text-gold-600 mt-1">
+                            <i class="fas fa-star"></i><span class="font-medium">${i.rating}</span><span class="text-gray-400">(${i.reviews})</span>
+                        </div>
+                        <div class="flex items-baseline gap-2 mt-3">
+                            <span class="text-lg font-bold text-primary-800">${i.price}</span>
+                            ${i.oldPrice ? `<span class="text-sm text-gray-400 line-through">${i.oldPrice}</span>` : ''}
+                        </div>
+                    </div>
+                </div>`
+            ).join('');
+        }
+
+        function renderTestimonials(items) {
+            return items.map(i => {
+                const stars = Array(i.rating).fill(0).map(() => '<i class="fas fa-star text-gold-500 text-sm"></i>').join('');
+                return `<div class="testimonial-card">
+                    <div class="flex items-center gap-1 mb-3">${stars}</div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-5">"${i.text}"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="${i.avatar}" alt="${i.name}" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <p class="font-semibold text-primary-800 text-sm">${i.name}</p>
+                            <p class="text-gray-400 text-xs">${i.role}</p>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderPlans(items) {
+            return items.map(i => {
+                const featuresHtml = i.features.map(f => `<li class="flex items-start gap-2 text-sm"><i class="fas fa-check-circle text-gold-500 mt-0.5"></i> ${f}</li>`).join('');
+                const featuredClass = i.featured ? 'featured' : '';
+                const badgeHtml = i.featured ? '<div class="plan-badge">Mais Popular</div>' : '';
+                return `<div class="plan-card ${featuredClass}">
+                    ${badgeHtml}
+                    <h3 class="text-xl font-bold text-primary-800">${i.name}</h3>
+                    <div class="mt-4 mb-6">
+                        <span class="text-4xl font-bold text-primary-800">${i.price}</span>
+                        <span class="text-gray-400 text-sm">${i.period}</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">${featuresHtml}</ul>
+                    <button class="w-full py-3 rounded-xl font-semibold text-sm transition ${i.featured ? 'btn-gold shadow-md' : 'btn-outline-gold'}">${i.cta}</button>
+                </div>`;
+            }).join('');
+        }
+
+        function renderFooterColumns(items) {
+            return items.map(col =>
+                `<div>
+                    <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">${col.title}</h4>
+                    <ul class="space-y-2">
+                        ${col.links.map(l => `<li><a href="#" class="footer-link text-gray-400 text-sm hover:text-gold-400 transition">${l}</a></li>`).join('')}
+                    </ul>
+                </div>`
+            ).join('');
+        }
+
+        // ===== MOUNT =====
+
+        document.getElementById('desktop-nav-list').innerHTML = renderNav(navItems);
+        document.getElementById('mobile-nav-list').innerHTML = renderMobileNav(navItems);
+        document.getElementById('category-grid').innerHTML = renderCategories(categories);
+        document.getElementById('steps-container').innerHTML = renderSteps(steps);
+        document.getElementById('product-grid').innerHTML = renderProducts(products);
+        document.getElementById('testimonial-grid').innerHTML = renderTestimonials(testimonials);
+        document.getElementById('plans-container').innerHTML = renderPlans(plans);
+        document.getElementById('footer-grid').innerHTML = renderFooterColumns(footerColumns);
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ===== EVENT DELEGATION =====
+
+        // Navigation smooth scroll + mobile menu close
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('a[href^="#"]');
+            if (!link) return;
+            const href = link.getAttribute('href');
+            if (href === '#') return;
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+            // Close mobile menu if open
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('max-h-0') === false) {
+                menu.classList.remove('max-h-[500px]', 'py-4');
+                menu.classList.add('max-h-0');
+                icon.className = 'fas fa-bars text-2xl text-primary-800';
+                document.getElementById('menu-toggle').setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            const expanded = this.getAttribute('aria-expanded') === 'true' ? false : true;
+            this.setAttribute('aria-expanded', expanded);
+            if (menu.classList.contains('max-h-0')) {
+                menu.classList.remove('max-h-0');
+                menu.classList.add('max-h-[500px]', 'py-4');
+                icon.className = 'fas fa-times text-2xl text-primary-800';
+            } else {
+                menu.classList.remove('max-h-[500px]', 'py-4');
+                menu.classList.add('max-h-0');
+                icon.className = 'fas fa-bars text-2xl text-primary-800';
+            }
+        });
+
+        // Favorite button toggle
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.fav-btn');
+            if (!btn) return;
+            e.preventDefault();
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('far')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                btn.style.color = '#ef4444';
+                showToast('Adicionado aos favoritos!');
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                btn.style.color = '';
+                showToast('Removido dos favoritos.');
+            }
+        });
+
+        // Plan buttons
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.plan-card button');
+            if (!btn) return;
+            e.preventDefault();
+            const planName = btn.closest('.plan-card').querySelector('h3').textContent;
+            showToast(`Plano "${planName}" selecionado! Redirecionando para pagamento...`);
+        });
+
+        // Logo home click
+        document.getElementById('logo-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // CTA buttons
+        document.querySelectorAll('#cta button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const text = this.textContent.trim();
+                if (text.includes('Criar Conta')) {
+                    showToast('Redirecionando para o formulário de registo...');
+                } else if (text.includes('WhatsApp')) {
+                    showToast('Abrindo WhatsApp... +244 923 456 789');
+                }
+            });
+        });
+
+        // Auth buttons
+        document.querySelectorAll('header .btn-outline-gold, header .btn-gold').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const text = this.textContent.trim();
+                if (text.includes('Entrar')) {
+                    showToast('A abrir página de login...');
+                } else if (text.includes('Criar')) {
+                    showToast('A abrir formulário de registo...');
+                }
+            });
+        });
+
+        // Newsletter subscribe
+        document.querySelector('footer .gold-gradient').addEventListener('click', function(e) {
+            e.preventDefault();
+            const input = this.closest('.flex').querySelector('input');
+            if (input.value.trim()) {
+                showToast('Subscrição realizada com sucesso! Obrigado.');
+                input.value = '';
+            } else {
+                showToast('Por favor, insira o seu e-mail.');
+            }
+        });
+
+        // Footer links
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('.footer-link');
+            if (!link) return;
+            e.preventDefault();
+            const text = link.textContent.trim();
+            if (text.includes('@') || text.includes('+244')) {
+                showToast(`Contacto: ${text}`);
+            } else {
+                showToast(`A abrir página: ${text}`);
+            }
+        });
+
+        // "Ver Todas as Categorias" link
+        document.querySelector('#categories .btn-outline-gold')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            showToast('A carregar todas as categorias...');
+        });
+
+        // "Ver Todos" link in featured
+        document.querySelector('#featured a[href="#all-products"]')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            showToast('A carregar todos os produtos em destaque...');
+        });
+
+        // ===== STAGGER ANIMATION ON SCROLL =====
+        function handleStagger() {
+            const items = document.querySelectorAll('.stagger-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2, rootMargin: '0px 0px -50px 0px' });
+            items.forEach(item => observer.observe(item));
+        }
+        handleStagger();
+
+        // ===== TOAST =====
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const span = document.getElementById('toast-msg');
+            span.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        // Welcome toast
+        setTimeout(() => showToast('Bem-vindo à Premium Móveis! 🏡'), 800);
+
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            const current = window.scrollY;
+            if (current > 80) {
+                header.classList.add('shadow-md');
+                header.classList.remove('glass');
+                header.style.backgroundColor = 'rgba(255,255,255,0.97)';
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('glass');
+                header.style.backgroundColor = '';
+            }
+            lastScroll = current;
+        });
+
+        console.log('Premium Móveis — Plataforma carregada com sucesso!');
+    })();
+    </script>
+</body>
+</html>
